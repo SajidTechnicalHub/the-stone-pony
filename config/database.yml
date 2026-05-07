@@ -1,0 +1,29 @@
+
+#
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  username: <%= ENV['DATABASE_USERNAME'] %>
+  password: <%= ENV['DATABASE_PASSWORD'] %>
+  host: <%= ENV['DATABASE_HOST'] %>
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: the_stone_pony_development
+
+  
+test:
+  <<: *default
+  database: the_stone_pony_test
+
+#
+production:
+  <<: *default
+  database: the_stone_pony_production
+  username: <%= ENV['DATABASE_USERNAME'] %>
+  password: <%= ENV['DATABASE_PASSWORD'] %>
+  secret_key_base: <%= ENV["SECRET_KEY_BASE"] %>
+
+
+
